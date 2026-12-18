@@ -1,21 +1,27 @@
 # Our Conversation
 
-A small static site designed for GitHub Pages. It needs no build tools or server-side code.
+A small interactive conversation designed for GitHub Pages. It needs no build tools or server-side code.
 
-## Add your content
+## Add media
 
-- Replace `assets/images/profile.jpg` with the profile image.
-- Replace `assets/images/photo1.jpg` with the first photo.
-- Add `assets/songs/song1.mp3` and `assets/songs/song2.mp3` for the audio controls.
-- Add the exact conversation in the `messages` array in `script.js` when it is ready. Set `from` to `"you"` for outgoing bubbles and `"them"` for incoming bubbles.
+- Upload Aurobinda's profile picture as `assets/images/profile.jpg`.
+- Upload a shared picture as `assets/images/photo1.jpg`. Select a thumbnail to view it larger.
+- Upload the music as `assets/songs/1.mp3`. It starts after the final scripted message; visitors can also use the play button.
 
-Keep file names and letter case consistent with the paths above. The page uses relative paths so it works from a GitHub Pages project URL.
+Keep file names and letter case consistent with the paths above. Photo messages can be added to `storyMessages` in `script.js` with a `photo` path and optional `text` caption.
+
+## Conversation behavior
+
+- The scripted messages appear one at a time. After Aurobinda's third `...`, the down arrow reveals the rest.
+- The visitor can react to messages with an emoji and send replies after the scripted story finishes.
+- Progress, reactions, replies, and the light/dark choice are stored in that visitor's browser with `localStorage`. They are not sent to GitHub or shared with other visitors; this static site has no backend.
+- Use **Restart** to clear the saved conversation on the current browser and play it again.
 
 ## Publish with GitHub Pages
 
-1. Create a GitHub repository and upload the contents of this folder to its `main` branch.
+1. Push the contents of this folder to the repository's `main` branch.
 2. In the repository, open **Settings > Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 4. Open the Pages URL shown in Settings to check the published site.
 
-The published page and any media in it are publicly viewable. Only upload images and music you have permission to share.
+The repository, published page, and uploaded media may be publicly viewable. Only upload messages, images, and music you have permission to share.
