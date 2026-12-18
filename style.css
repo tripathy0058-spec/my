@@ -127,6 +127,8 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .next-button { position: absolute; right: 22px; bottom: 20px; z-index: 4; width: 48px; height: 48px; border-radius: 50%; background: #00a884; color: white; box-shadow: 0 2px 8px rgb(17 27 33 / 24%); }
 .next-button:hover { background: #008f72; }
 .next-button svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.4; }
+.final-scene { position: fixed; inset: 0; z-index: 10; display: grid; width: 100vw; height: 100vh; height: 100dvh; place-items: center; overflow: hidden; background: #000; }
+.final-scene img { display: block; width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 760px) {
   .page-shell { width: 100%; padding: 0; }
   .topbar { min-height: 66px; padding: 8px 16px; }

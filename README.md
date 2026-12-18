@@ -5,13 +5,14 @@ A small interactive conversation designed for GitHub Pages. It needs no build to
 ## Add media
 
 - Aurobinda's profile picture is `assets/images/Profile Picture.jpeg` and appears as the chat avatar.
-- The background music is `assets/songs/1.mp3`. It starts when Aurobinda's "I love you" message appears.
+- "Hello" and "What's up?" appear together in one message. A down arrow appears after the effort message; clicking it reveals "I love you" after a 3-second pause, followed by "Thank you." `assets/songs/1.mp3` plays once after "I love you"; the next arrow appears after playback. If autoplay is blocked, clicking the arrow enables the audio before continuing.
+- Clicking the arrow stops and resets `assets/songs/1.mp3`. After the video-call messages, `assets/songs/2.mp3` starts one second after "Becuase..." and loops; 12 seconds later, `assets/images/3.jpeg` fills the screen.
 
 Keep file names and letter case consistent with the paths above. Media is stored with the site files; there are no in-app upload controls.
 
 ## Conversation behavior
 
-- The scripted messages appear 0.3 seconds apart. After Aurobinda's third `...`, the down arrow reveals the rest.
+- Scripted messages appear 0.5 seconds apart, except "I love you", which appears after a 3-second pause.
 - Progress and the light/dark choice are stored in that visitor's browser with `localStorage`. They are not sent to GitHub or shared with other visitors; this static site has no backend.
 - Use **Restart** to clear the saved conversation on the current browser and play it again.
 
