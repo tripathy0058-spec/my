@@ -48,7 +48,7 @@ try {
 const state = {
   visibleCount: 0,
   effortAcknowledged: false,
-  openingAudioDone: false,
+  openingAudioStarted: false,
   continued: false,
   finalScene: false,
   timestamps: {},
@@ -128,31 +128,18 @@ function renderMessages() {
   conversation.scrollTop = conversation.scrollHeight;
 }
 
-async function playTrack(source, playCount = 1) {
+async function startLoopingTrack(source) {
   songAudio.pause();
-  songAudio.loop = false;
+  songAudio.loop = true;
   songAudio.src = source;
   songAudio.load();
-
-  for (let play = 0; play < playCount; play += 1) {
-    songAudio.currentTime = 0;
-    try {
-      await new Promise((resolve, reject) => {
-        const handleEnded = () => resolve();
-        const handleError = () => reject(new Error("Audio playback failed"));
-        songAudio.addEventListener("ended", handleEnded, { once: true });
-        songAudio.addEventListener("error", handleError, { once: true });
-        songAudio.play().catch((error) => {
-          songAudio.removeEventListener("ended", handleEnded);
-          songAudio.removeEventListener("error", handleError);
-          reject(error);
-        });
-      });
-    } catch {
-      return false;
-    }
+  songAudio.currentTime = 0;
+  try {
+    await songAudio.play();
+    return true;
+  } catch {
+    return false;
   }
-  return true;
 }
 
 function showNextButton() {
@@ -182,14 +169,12 @@ function startFinalAudio() {
 }
 
 function startOpeningAudio() {
-  if (openingAudioScheduled || state.openingAudioDone || state.continued) return;
+  if (openingAudioScheduled || state.openingAudioStarted || state.continued) return;
   openingAudioScheduled = true;
   window.setTimeout(async () => {
-    const played = await playTrack(openingTrack);
+    const started = await startLoopingTrack(openingTrack);
     openingAudioScheduled = false;
-    if (played) {
-      state.openingAudioDone = true;
-    }
+    state.openingAudioStarted = started;
     if (state.visibleCount >= conversationStartCount && !state.continued) showNextButton();
   }, 1000);
 }
@@ -200,11 +185,11 @@ function scheduleNextMessage() {
     showNextButton();
     return;
   }
-  if (state.effortAcknowledged && state.visibleCount >= loveVisibleCount && !state.openingAudioDone) {
+  if (state.effortAcknowledged && state.visibleCount >= loveVisibleCount && !state.openingAudioStarted) {
     startOpeningAudio();
   }
   if (state.effortAcknowledged && state.visibleCount >= conversationStartCount && !state.continued) {
-    if (state.openingAudioDone) showNextButton();
+    if (state.openingAudioStarted) showNextButton();
     return;
   }
   if (state.visibleCount >= storyMessages.length) {
@@ -228,16 +213,19 @@ nextButton.addEventListener("click", async () => {
     scheduleNextMessage();
     return;
   }
-  if (!state.openingAudioDone) {
-    const played = await playTrack(openingTrack);
-    if (!played) {
+  if (!state.openingAudioStarted) {
+    const started = await startLoopingTrack(openingTrack);
+    if (!started) {
       showNextButton();
       return;
     }
-    state.openingAudioDone = true;
+    state.openingAudioStarted = true;
+    showNextButton();
+    return;
   }
   songAudio.pause();
   songAudio.currentTime = 0;
+  state.openingAudioStarted = false;
   state.continued = true;
   scheduleNextMessage();
 });

@@ -5,7 +5,7 @@ A small interactive conversation designed for GitHub Pages. It needs no build to
 ## Add media
 
 - Aurobinda's profile picture is `assets/images/Profile Picture.jpeg` and appears as the chat avatar.
-- "Hello" and "What's up?" appear together in one message. A down arrow appears after the effort message; clicking it reveals "I love you" after a 3-second pause. `assets/songs/1.mp3` plays once after "I love you"; the next arrow appears after playback. If autoplay is blocked, clicking the arrow enables the audio before continuing.
+- "Hello" and "What's up?" appear together in one message. A down arrow appears after the effort message; clicking it reveals "I love you" after a 3-second pause. `assets/songs/1.mp3` loops after "I love you" until the next arrow is clicked. If autoplay is blocked, the first arrow click starts the audio and the next click stops it and continues.
 - Clicking the arrow stops and resets `assets/songs/1.mp3`, then reveals "Why do you want me to turn on my camera?" and "Because ...". `assets/songs/2.mp3` starts one second after "Because ..." and loops; 12 seconds later, `assets/images/3.jpeg` fills the screen.
 
 Keep file names and letter case consistent with the paths above. Media is stored with the site files; there are no in-app upload controls.
