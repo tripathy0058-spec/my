@@ -126,12 +126,6 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .message-footer { display: flex; justify-content: flex-end; min-height: 13px; }
 .message-time { flex: 0 0 auto; align-self: flex-end; color: var(--muted); font-size: 10px; white-space: nowrap; }
 .message-photo { display: block; width: min(100%, 360px); max-height: 340px; border-radius: 5px; object-fit: cover; }
-.message-actions { position: absolute; z-index: 3; top: -12px; right: -9px; }
-.reaction-trigger { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); box-shadow: 0 1px 4px rgb(17 27 33 / 16%); cursor: pointer; font-size: 14px; opacity: 0; transition: opacity 120ms ease; }
-.message-bubble:hover .reaction-trigger, .reaction-trigger:focus-visible, .reaction-trigger:has(+ .reaction-picker:not([hidden])) { opacity: 1; }
-.reaction-picker { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; display: flex; gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 2px 8px rgb(17 27 33 / 18%); }
-.reaction-picker button { display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; background: transparent; cursor: pointer; font-size: 18px; }
-.reaction-picker button:hover { background: rgb(102 119 129 / 12%); }
 .conversation-empty { display: grid; max-width: 300px; margin: auto; padding: 16px 22px; border-radius: 8px; background: var(--surface); text-align: center; }
 .conversation-empty h2 { margin-bottom: 5px; font-size: 15px; font-weight: 500; }
 .conversation-empty p { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
@@ -208,10 +202,6 @@ h1, h2, h3, p, figure { margin-top: 0; }
   .restart-button { min-height: 36px; padding: 0 8px; font-size: 11px; }
   .message-bubble { max-width: 88%; }
   .message-list { padding-right: 12px; padding-left: 12px; }
-}
-
-@media (hover: none) {
-  .reaction-trigger { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

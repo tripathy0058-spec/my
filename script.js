@@ -1,17 +1,17 @@
 const storyMessages = [
-  { id: "story-1", from: "auro", text: "Hi Preetika...🌼", delay: 900 },
-  { id: "story-2", from: "you", text: "Hello", delay: 1100 },
-  { id: "story-3", from: "you", text: "What's up?", delay: 700 },
-  { id: "story-4", from: "auro", text: "...", delay: 1400 },
-  { id: "story-5", from: "you", text: "...", delay: 1000 },
-  { id: "story-6", from: "auro", text: "...", delay: 1300 },
-  { id: "story-7", from: "you", text: "You do not show any effort. How will I know, what is there in my mind?", delay: 1300 },
-  { id: "story-8", from: "auro", text: "I love you ❤️", delay: 1600 }
+  { id: "story-1", from: "auro", text: "Hi Preetika...🌼" },
+  { id: "story-2", from: "you", text: "Hello" },
+  { id: "story-3", from: "you", text: "What's up?" },
+  { id: "story-4", from: "auro", text: "..." },
+  { id: "story-5", from: "you", text: "..." },
+  { id: "story-6", from: "auro", text: "..." },
+  { id: "story-7", from: "you", text: "You do not show any effort. How will I know, what is there in my mind?" },
+  { id: "story-8", from: "auro", text: "I love you ❤️" }
 ];
 
 const checkpoint = 6;
+const messageInterval = 300;
 const storageKey = "our-conversation-progress-v1";
-const reactionOptions = ["❤️", "👍", "😂", "🥺"];
 const conversation = document.querySelector("#conversation");
 const messageList = document.querySelector("#message-list");
 const emptyConversation = document.querySelector("#conversation-empty");
@@ -44,7 +44,6 @@ const state = {
   replies: Array.isArray(savedProgress.replies)
     ? savedProgress.replies.filter((reply) => typeof reply?.text === "string" && typeof reply?.id === "string")
     : [],
-  reactions: savedProgress.reactions && typeof savedProgress.reactions === "object" ? savedProgress.reactions : {},
   timestamps: savedProgress.timestamps && typeof savedProgress.timestamps === "object" ? savedProgress.timestamps : {},
   theme: savedProgress.theme === "dark" ? "dark" : "light"
 };
@@ -67,33 +66,6 @@ function applyTheme() {
 
 function formatTime() {
   return new Intl.DateTimeFormat([], { hour: "numeric", minute: "2-digit" }).format(new Date());
-}
-
-function createReactionControl(message) {
-  const controls = document.createElement("div");
-  controls.className = "message-actions";
-
-  const trigger = document.createElement("button");
-  trigger.className = "reaction-trigger";
-  trigger.type = "button";
-  trigger.setAttribute("aria-label", "Add or change reaction");
-  trigger.title = "Add reaction";
-  trigger.textContent = state.reactions[message.id] || "+";
-
-  const picker = document.createElement("div");
-  picker.className = "reaction-picker";
-  picker.hidden = true;
-  for (const emoji of reactionOptions) {
-    const option = document.createElement("button");
-    option.type = "button";
-    option.dataset.reaction = emoji;
-    option.setAttribute("aria-label", `React with ${emoji}`);
-    option.textContent = emoji;
-    picker.append(option);
-  }
-
-  controls.append(trigger, picker);
-  return controls;
 }
 
 function createMessage(message) {
@@ -132,7 +104,7 @@ function createMessage(message) {
   timestamp.textContent = message.time || state.timestamps[message.id] || "";
   footer.append(timestamp);
   body.append(footer);
-  bubble.append(body, createReactionControl(message));
+  bubble.append(body);
   return bubble;
 }
 
@@ -169,11 +141,6 @@ async function playMusic() {
 function finishStory() {
   nextButton.hidden = true;
   replyForm.hidden = false;
-  if (!state.musicAttempted) {
-    state.musicAttempted = true;
-    saveProgress();
-    playMusic();
-  }
 }
 
 function scheduleNextMessage() {
@@ -192,8 +159,13 @@ function scheduleNextMessage() {
     state.visibleCount += 1;
     saveProgress();
     renderMessages();
+    if (message.id === "story-8" && !state.musicAttempted) {
+      state.musicAttempted = true;
+      saveProgress();
+      playMusic();
+    }
     scheduleNextMessage();
-  }, message.delay);
+  }, messageInterval);
 }
 
 function setupImages() {
@@ -229,27 +201,6 @@ function setupAudio() {
     else songAudio.pause();
   });
 }
-
-messageList.addEventListener("click", (event) => {
-  const target = event.target;
-  const bubble = target.closest(".message-bubble");
-  if (!bubble) return;
-
-  const picker = bubble.querySelector(".reaction-picker");
-  if (target.closest(".reaction-trigger")) {
-    picker.hidden = !picker.hidden;
-    return;
-  }
-
-  const reaction = target.closest("[data-reaction]");
-  if (reaction) {
-    const messageId = bubble.dataset.messageId;
-    if (state.reactions[messageId] === reaction.dataset.reaction) delete state.reactions[messageId];
-    else state.reactions[messageId] = reaction.dataset.reaction;
-    saveProgress();
-    renderMessages();
-  }
-});
 
 nextButton.addEventListener("click", () => {
   state.continued = true;
