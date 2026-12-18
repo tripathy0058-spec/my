@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff4ed">
+  <meta name="description" content="A shared conversation, with photos and music.">
+  <title>Our Conversation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="identity" href="./" aria-label="Our Conversation home">
+        <span class="profile-picture" aria-hidden="true">
+          <img data-image="./assets/images/profile.jpg" alt="">
+          <span class="profile-fallback">P</span>
+        </span>
+        <span class="identity-copy">
+          <span class="identity-title">Our conversation</span>
+          <span class="identity-subtitle"><span class="status-dot"></span> A shared page</span>
+        </span>
+      </a>
+      <span class="topbar-note">A little corner of the internet</span>
+    </header>
+
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A SHARED SPACE</p>
+        <h1 id="page-title">The little things <span>matter.</span></h1>
+      </div>
+      <div class="heading-stamp" aria-hidden="true"><span>made</span><strong>with care</strong></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="conversation-panel" aria-labelledby="messages-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BETWEEN US</p>
+            <h2 id="messages-title">Messages</h2>
+          </div>
+          <span class="message-count" id="message-count">0 messages</span>
+        </div>
+        <div class="conversation" id="conversation" aria-live="polite">
+          <div class="conversation-empty" id="conversation-empty">
+            <div class="empty-illustration" aria-hidden="true">
+              <span class="illustration-bubble bubble-one">...</span>
+              <span class="illustration-bubble bubble-two">...</span>
+              <span class="illustration-spark"></span>
+            </div>
+            <h3>Your conversation goes here</h3>
+            <p>The messages will find their place here.</p>
+          </div>
+        </div>
+        <div class="conversation-footer"><span></span><span>END OF THE THREAD</span><span></span></div>
+      </section>
+
+      <aside class="keepsakes" aria-label="Photos and songs">
+        <section class="photos-section" aria-labelledby="photos-title">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">IN PICTURES</p>
+              <h2 id="photos-title">Photos</h2>
+            </div>
+            <span class="section-index">01</span>
+          </div>
+          <div class="photo-grid">
+            <figure class="photo-frame profile-frame">
+              <img data-image="./assets/images/profile.jpg" alt="Profile photo">
+              <div class="photo-placeholder" aria-hidden="true"><span class="placeholder-mark">P</span></div>
+              <figcaption>Profile</figcaption>
+            </figure>
+            <figure class="photo-frame">
+              <img data-image="./assets/images/photo1.jpg" alt="Photo 1">
+              <div class="photo-placeholder photo-placeholder-alt" aria-hidden="true"><span class="placeholder-mark">01</span></div>
+              <figcaption>Photo 01</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="songs-section" aria-labelledby="songs-title">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">ON REPEAT</p>
+              <h2 id="songs-title">Songs</h2>
+            </div>
+            <span class="section-index">02</span>
+          </div>
+          <ol class="track-list">
+            <li class="track-row" data-track="./assets/songs/song1.mp3">
+              <span class="track-number">01</span>
+              <span class="track-copy"><span class="track-title">Song one</span><span class="track-status">Add song1.mp3 to listen</span></span>
+              <button class="play-button" type="button" aria-label="Play song one" disabled>
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4L17 12 9 6.8Z" /></svg>
+                <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h3v12H8zM14 6h3v12h-3z" /></svg>
+              </button>
+              <audio preload="metadata"></audio>
+            </li>
+            <li class="track-row" data-track="./assets/songs/song2.mp3">
+              <span class="track-number">02</span>
+              <span class="track-copy"><span class="track-title">Song two</span><span class="track-status">Add song2.mp3 to listen</span></span>
+              <button class="play-button" type="button" aria-label="Play song two" disabled>
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4L17 12 9 6.8Z" /></svg>
+                <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h3v12H8zM14 6h3v12h-3z" /></svg>
+              </button>
+              <audio preload="metadata"></audio>
+            </li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="page-footer"><span>OUR CONVERSATION</span><span class="footer-heart" aria-hidden="true">&#9829;</span><span>KEPT IN ONE PLACE</span></footer>
+  </main>
+</body>
+</html>
