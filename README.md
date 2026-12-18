@@ -4,17 +4,15 @@ A small interactive conversation designed for GitHub Pages. It needs no build to
 
 ## Add media
 
-- Aurobinda's profile picture is `assets/images/Profile Picture.jpeg`.
-- Upload a shared picture as `assets/images/photo1.jpg`. Select a thumbnail to view it larger.
-- The music is `assets/songs/1.mp3`. It starts when Aurobinda's "I love you" message appears; visitors can also use the play button.
+- Aurobinda's profile picture is `assets/images/Profile Picture.jpeg` and appears as the chat avatar.
+- The background music is `assets/songs/1.mp3`. It starts when Aurobinda's "I love you" message appears.
 
-Keep file names and letter case consistent with the paths above. Photo messages can be added to `storyMessages` in `script.js` with a `photo` path and optional `text` caption.
+Keep file names and letter case consistent with the paths above. Media is stored with the site files; there are no in-app upload controls.
 
 ## Conversation behavior
 
 - The scripted messages appear 0.3 seconds apart. After Aurobinda's third `...`, the down arrow reveals the rest.
-- Visitors can send replies after the scripted story finishes.
-- Progress, replies, and the light/dark choice are stored in that visitor's browser with `localStorage`. They are not sent to GitHub or shared with other visitors; this static site has no backend.
+- Progress and the light/dark choice are stored in that visitor's browser with `localStorage`. They are not sent to GitHub or shared with other visitors; this static site has no backend.
 - Use **Restart** to clear the saved conversation on the current browser and play it again.
 
 ## Publish with GitHub Pages

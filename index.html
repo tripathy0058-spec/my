@@ -49,69 +49,10 @@
         <button class="next-button" id="next-messages" type="button" aria-label="Show the next messages" title="Show the next messages" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
-        <form class="reply-composer" id="reply-form" hidden>
-          <label class="visually-hidden" for="reply-input">Write a reply</label>
-          <input id="reply-input" name="reply" type="text" maxlength="500" placeholder="Write a reply" autocomplete="off">
-          <button class="send-button" type="submit" aria-label="Send reply" title="Send reply">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 18-8L3 4v6l12 2-12 2v6Z" /></svg>
-          </button>
-        </form>
       </section>
 
-      <aside class="keepsakes" aria-label="Photos and songs">
-        <section class="photos-section" aria-labelledby="photos-title">
-          <div class="section-heading compact-heading">
-            <div>
-              <p class="eyebrow">IN PICTURES</p>
-              <h2 id="photos-title">Photos</h2>
-            </div>
-            <span class="section-index">01</span>
-          </div>
-          <div class="photo-grid">
-            <figure class="photo-frame profile-frame">
-              <button class="photo-open" type="button" data-photo="./assets/images/Profile%20Picture.jpeg" aria-label="View Aurobinda's profile photo">
-                <img data-image="./assets/images/Profile%20Picture.jpeg" alt="Aurobinda">
-              </button>
-              <div class="photo-placeholder" aria-hidden="true"><span class="placeholder-mark">A</span></div>
-              <figcaption>Aurobinda</figcaption>
-            </figure>
-            <figure class="photo-frame">
-              <button class="photo-open" type="button" data-photo="./assets/images/photo1.jpg" aria-label="View shared photo">
-                <img data-image="./assets/images/photo1.jpg" alt="Shared photo">
-              </button>
-              <div class="photo-placeholder photo-placeholder-alt" aria-hidden="true"><span class="placeholder-mark">01</span></div>
-              <figcaption>Our photo</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section class="songs-section" aria-labelledby="songs-title">
-          <div class="section-heading compact-heading">
-            <div>
-              <p class="eyebrow">ON REPEAT</p>
-              <h2 id="songs-title">Songs</h2>
-            </div>
-            <span class="section-index">02</span>
-          </div>
-          <ol class="track-list">
-            <li class="track-row" data-track="./assets/songs/1.mp3">
-              <span class="track-number">01</span>
-              <span class="track-copy"><span class="track-title">1.mp3</span><span class="track-status">Add 1.mp3 to listen</span></span>
-              <button class="play-button" type="button" aria-label="Play 1.mp3" disabled>
-                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4L17 12 9 6.8Z" /></svg>
-                <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h3v12H8zM14 6h3v12h-3z" /></svg>
-              </button>
-              <audio id="background-audio" preload="metadata" loop></audio>
-            </li>
-          </ol>
-        </section>
-      </aside>
     </div>
-
+    <audio id="background-audio" preload="auto" loop></audio>
   </main>
-  <dialog class="photo-dialog" id="photo-dialog" aria-label="Shared photo">
-    <button class="dialog-close" id="close-photo" type="button" aria-label="Close photo">&#215;</button>
-    <img id="large-photo" alt="">
-  </dialog>
 </body>
 </html>

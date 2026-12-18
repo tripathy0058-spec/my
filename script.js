@@ -6,7 +6,7 @@ const storyMessages = [
   { id: "story-5", from: "you", text: "..." },
   { id: "story-6", from: "auro", text: "..." },
   { id: "story-7", from: "you", text: "You do not show any effort. How will I know, what is there in my mind?" },
-  { id: "story-8", from: "auro", text: "I love you ❤️" }
+  { id: "story-8", from: "auro", text: "I love you ❤️", delay: 2000 }
 ];
 
 const checkpoint = 6;
@@ -16,13 +16,8 @@ const conversation = document.querySelector("#conversation");
 const messageList = document.querySelector("#message-list");
 const emptyConversation = document.querySelector("#conversation-empty");
 const nextButton = document.querySelector("#next-messages");
-const replyForm = document.querySelector("#reply-form");
-const replyInput = document.querySelector("#reply-input");
 const themeToggle = document.querySelector("#theme-toggle");
-const songRow = document.querySelector(".track-row");
 const songAudio = document.querySelector("#background-audio");
-const songButton = document.querySelector(".play-button");
-const songStatus = document.querySelector(".track-status");
 
 function readProgress() {
   try {
@@ -41,9 +36,6 @@ const state = {
     : 0,
   continued: savedProgress.continued === true,
   musicAttempted: savedProgress.musicAttempted === true,
-  replies: Array.isArray(savedProgress.replies)
-    ? savedProgress.replies.filter((reply) => typeof reply?.text === "string" && typeof reply?.id === "string")
-    : [],
   timestamps: savedProgress.timestamps && typeof savedProgress.timestamps === "object" ? savedProgress.timestamps : {},
   theme: savedProgress.theme === "dark" ? "dark" : "light"
 };
@@ -51,9 +43,7 @@ const state = {
 function saveProgress() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
-  } catch {
-    songStatus.textContent = "Progress could not be saved in this browser";
-  }
+  } catch {}
 }
 
 function applyTheme() {
@@ -109,7 +99,7 @@ function createMessage(message) {
 }
 
 function renderMessages() {
-  const messages = storyMessages.slice(0, state.visibleCount).concat(state.replies);
+  const messages = storyMessages.slice(0, state.visibleCount);
   messageList.replaceChildren();
   conversation.classList.toggle("has-messages", messages.length > 0);
 
@@ -123,24 +113,14 @@ function renderMessages() {
   conversation.scrollTop = conversation.scrollHeight;
 }
 
-function updateAudioButton(isPlaying) {
-  songButton.classList.toggle("is-playing", isPlaying);
-  songButton.setAttribute("aria-label", `${isPlaying ? "Pause" : "Play"} 1.mp3`);
-  if (isPlaying) songStatus.textContent = "Now playing";
-  else if (!songAudio.error) songStatus.textContent = "Ready to play";
-}
-
 async function playMusic() {
   try {
     await songAudio.play();
-  } catch {
-    songStatus.textContent = songAudio.error ? "Add 1.mp3 to the songs folder" : "Tap play to start the music";
-  }
+  } catch {}
 }
 
 function finishStory() {
   nextButton.hidden = true;
-  replyForm.hidden = false;
 }
 
 function scheduleNextMessage() {
@@ -165,41 +145,7 @@ function scheduleNextMessage() {
       playMusic();
     }
     scheduleNextMessage();
-  }, messageInterval);
-}
-
-function setupImages() {
-  for (const image of document.querySelectorAll("img[data-image]")) {
-    image.hidden = true;
-    image.addEventListener("load", () => {
-      image.hidden = false;
-      image.closest(".photo-frame")?.classList.add("has-image");
-    });
-    image.addEventListener("error", () => {
-      image.hidden = true;
-      const photoButton = image.closest(".photo-open");
-      if (photoButton) photoButton.disabled = true;
-    });
-    image.src = image.dataset.image;
-  }
-}
-
-function setupAudio() {
-  songAudio.src = songRow.dataset.track;
-  songAudio.addEventListener("canplay", () => {
-    songButton.disabled = false;
-    if (songAudio.paused) songStatus.textContent = "Ready to play";
-  });
-  songAudio.addEventListener("play", () => updateAudioButton(true));
-  songAudio.addEventListener("pause", () => updateAudioButton(false));
-  songAudio.addEventListener("error", () => {
-    songButton.disabled = true;
-    songStatus.textContent = "Add 1.mp3 to the songs folder";
-  });
-  songButton.addEventListener("click", () => {
-    if (songAudio.paused) playMusic();
-    else songAudio.pause();
-  });
+  }, message.delay || messageInterval);
 }
 
 nextButton.addEventListener("click", () => {
@@ -207,18 +153,6 @@ nextButton.addEventListener("click", () => {
   nextButton.hidden = true;
   saveProgress();
   scheduleNextMessage();
-});
-
-replyForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const text = replyInput.value.trim();
-  if (!text) return;
-
-  state.replies.push({ id: `reply-${Date.now()}`, from: "you", text, time: formatTime() });
-  replyInput.value = "";
-  saveProgress();
-  renderMessages();
-  replyInput.focus();
 });
 
 themeToggle.addEventListener("click", () => {
@@ -232,24 +166,13 @@ document.querySelector("#restart-story").addEventListener("click", () => {
   window.location.reload();
 });
 
-const photoDialog = document.querySelector("#photo-dialog");
-const largePhoto = document.querySelector("#large-photo");
-document.querySelectorAll(".photo-open").forEach((button) => {
-  button.addEventListener("click", () => {
-    largePhoto.src = button.dataset.photo;
-    largePhoto.alt = button.querySelector("img").alt;
-    photoDialog.showModal();
-  });
+const profileImage = document.querySelector(".profile-picture img");
+profileImage.addEventListener("load", () => {
+  profileImage.hidden = false;
 });
-document.querySelector("#close-photo").addEventListener("click", () => photoDialog.close());
-photoDialog.addEventListener("click", (event) => {
-  if (event.target === photoDialog) photoDialog.close();
-});
-
+profileImage.src = "./assets/images/Profile%20Picture.jpeg";
+songAudio.src = "./assets/songs/1.mp3";
 applyTheme();
 renderMessages();
-setupImages();
-setupAudio();
-replyForm.hidden = state.visibleCount < storyMessages.length;
 nextButton.hidden = state.visibleCount !== checkpoint || state.continued;
 scheduleNextMessage();
