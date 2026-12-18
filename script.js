@@ -18,6 +18,7 @@ const emptyConversation = document.querySelector("#conversation-empty");
 const nextButton = document.querySelector("#next-messages");
 const themeToggle = document.querySelector("#theme-toggle");
 const songAudio = document.querySelector("#background-audio");
+let audioPrimed = false;
 
 function readProgress() {
   try {
@@ -35,7 +36,6 @@ const state = {
     ? Math.max(0, Math.min(storyMessages.length, savedProgress.visibleCount))
     : 0,
   continued: savedProgress.continued === true,
-  musicAttempted: savedProgress.musicAttempted === true,
   timestamps: savedProgress.timestamps && typeof savedProgress.timestamps === "object" ? savedProgress.timestamps : {},
   theme: savedProgress.theme === "dark" ? "dark" : "light"
 };
@@ -114,13 +114,34 @@ function renderMessages() {
 }
 
 async function playMusic() {
+  songAudio.muted = false;
   try {
     await songAudio.play();
-  } catch {}
+  } catch {
+    audioPrimed = false;
+  }
+}
+
+function primeMusic() {
+  if (!songAudio.paused) return;
+  songAudio.muted = true;
+  songAudio.play().then(() => {
+    audioPrimed = true;
+  }).catch(() => {
+    audioPrimed = false;
+    songAudio.muted = false;
+  });
 }
 
 function finishStory() {
   nextButton.hidden = true;
+  if (audioPrimed && !songAudio.paused) {
+    songAudio.currentTime = 0;
+    songAudio.muted = false;
+    audioPrimed = false;
+    return;
+  }
+  playMusic();
 }
 
 function scheduleNextMessage() {
@@ -139,16 +160,12 @@ function scheduleNextMessage() {
     state.visibleCount += 1;
     saveProgress();
     renderMessages();
-    if (message.id === "story-8" && !state.musicAttempted) {
-      state.musicAttempted = true;
-      saveProgress();
-      playMusic();
-    }
     scheduleNextMessage();
   }, message.delay || messageInterval);
 }
 
 nextButton.addEventListener("click", () => {
+  primeMusic();
   state.continued = true;
   nextButton.hidden = true;
   saveProgress();
