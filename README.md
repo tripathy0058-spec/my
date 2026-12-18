@@ -13,8 +13,8 @@ Keep file names and letter case consistent with the paths above. Media is stored
 ## Conversation behavior
 
 - Scripted messages appear 0.5 seconds apart, except "I love you", which appears after a 3-second pause.
-- Progress and the light/dark choice are stored in that visitor's browser with `localStorage`. They are not sent to GitHub or shared with other visitors; this static site has no backend.
-- Use **Restart** to clear the saved conversation on the current browser and play it again.
+- The conversation starts from the beginning whenever the page is refreshed or reopened. The light/dark choice is stored in that visitor's browser with `localStorage`; it is not sent to GitHub or shared with other visitors.
+- Use **Restart** to replay the conversation from the beginning.
 
 ## Publish with GitHub Pages
 

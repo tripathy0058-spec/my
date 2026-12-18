@@ -4,7 +4,7 @@ const storyMessages = [
   { id: "story-4", from: "auro", text: "..." },
   { id: "story-5", from: "you", text: "..." },
   { id: "story-6", from: "auro", text: "..." },
-  { id: "story-7", from: "you", text: "Where is your effort? How will I know, what is there in my mind?" },
+  { id: "story-7", from: "you", text: "Where is your effort? How will I know, what's there in your mind?" },
   { id: "story-8", from: "auro", text: "I love you ❤️", delay: 3000 },
   { id: "story-9", from: "you", text: "Why do you want me to turn on my camera?" },
   { id: "story-10", from: "auro", text: "Because ..." }
@@ -14,7 +14,8 @@ const effortCheckpointCount = 6;
 const loveVisibleCount = 7;
 const conversationStartCount = 7;
 const messageInterval = 500;
-const storageKey = "our-conversation-progress-v5";
+const progressStorageKey = "our-conversation-progress-v5";
+const themeStorageKey = "our-conversation-theme-v1";
 const conversation = document.querySelector("#conversation");
 const messageList = document.querySelector("#message-list");
 const emptyConversation = document.querySelector("#conversation-empty");
@@ -28,32 +29,35 @@ const finalTrack = "./assets/songs/2.mp3";
 let openingAudioScheduled = false;
 let finalAudioScheduled = false;
 
-function readProgress() {
+function readTheme() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (!saved || typeof saved !== "object") return {};
-    return saved;
+    const savedTheme = localStorage.getItem(themeStorageKey);
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+    const savedProgress = JSON.parse(localStorage.getItem(progressStorageKey) || "null");
+    return savedProgress?.theme === "dark" ? "dark" : "light";
   } catch {
-    return {};
+    return "light";
   }
 }
 
-const savedProgress = readProgress();
+const initialTheme = readTheme();
+try {
+  localStorage.removeItem(progressStorageKey);
+} catch {}
+
 const state = {
-  visibleCount: Number.isInteger(savedProgress.visibleCount)
-    ? Math.max(0, Math.min(storyMessages.length, savedProgress.visibleCount))
-    : 0,
-  effortAcknowledged: savedProgress.effortAcknowledged === true,
-  openingAudioDone: savedProgress.openingAudioDone === true,
-  continued: savedProgress.continued === true,
-  finalScene: savedProgress.finalScene === true,
-  timestamps: savedProgress.timestamps && typeof savedProgress.timestamps === "object" ? savedProgress.timestamps : {},
-  theme: savedProgress.theme === "dark" ? "dark" : "light"
+  visibleCount: 0,
+  effortAcknowledged: false,
+  openingAudioDone: false,
+  continued: false,
+  finalScene: false,
+  timestamps: {},
+  theme: initialTheme
 };
 
-function saveProgress() {
+function saveThemePreference() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(state));
+    localStorage.setItem(themeStorageKey, state.theme);
   } catch {}
 }
 
@@ -157,7 +161,6 @@ function showNextButton() {
 
 function showFinalScene() {
   state.finalScene = true;
-  saveProgress();
   pageShell.hidden = true;
   finalScene.hidden = false;
 }
@@ -186,7 +189,6 @@ function startOpeningAudio() {
     openingAudioScheduled = false;
     if (played) {
       state.openingAudioDone = true;
-      saveProgress();
     }
     if (state.visibleCount >= conversationStartCount && !state.continued) showNextButton();
   }, 1000);
@@ -214,7 +216,6 @@ function scheduleNextMessage() {
   window.setTimeout(() => {
     state.timestamps[message.id] = formatTime();
     state.visibleCount += 1;
-    saveProgress();
     renderMessages();
     scheduleNextMessage();
   }, message.delay ?? messageInterval);
@@ -224,7 +225,6 @@ nextButton.addEventListener("click", async () => {
   nextButton.hidden = true;
   if (!state.effortAcknowledged) {
     state.effortAcknowledged = true;
-    saveProgress();
     scheduleNextMessage();
     return;
   }
@@ -239,18 +239,16 @@ nextButton.addEventListener("click", async () => {
   songAudio.pause();
   songAudio.currentTime = 0;
   state.continued = true;
-  saveProgress();
   scheduleNextMessage();
 });
 
 themeToggle.addEventListener("click", () => {
   state.theme = state.theme === "dark" ? "light" : "dark";
   applyTheme();
-  saveProgress();
+  saveThemePreference();
 });
 
 document.querySelector("#restart-story").addEventListener("click", () => {
-  localStorage.removeItem(storageKey);
   window.location.reload();
 });
 
@@ -261,10 +259,5 @@ profileImage.addEventListener("load", () => {
 profileImage.src = "./assets/images/Profile%20Picture.jpeg";
 applyTheme();
 renderMessages();
-if (state.finalScene) {
-  pageShell.hidden = true;
-  finalScene.hidden = false;
-} else {
-  nextButton.hidden = true;
-  scheduleNextMessage();
-}
+nextButton.hidden = true;
+scheduleNextMessage();
