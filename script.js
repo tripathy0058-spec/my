@@ -1,11 +1,9 @@
 const conversation = document.querySelector("#conversation");
 const emptyConversation = document.querySelector("#conversation-empty");
-const messageCount = document.querySelector("#message-count");
 
 const messages = [];
 
 function renderMessages() {
-  messageCount.textContent = `${messages.length} ${messages.length === 1 ? "message" : "messages"}`;
   conversation.classList.toggle("has-messages", messages.length > 0);
 
   if (messages.length === 0) {
@@ -18,7 +16,18 @@ function renderMessages() {
   for (const message of messages) {
     const bubble = document.createElement("article");
     bubble.className = `message-bubble ${message.from === "you" ? "message-outgoing" : "message-incoming"}`;
-    bubble.textContent = message.text;
+    const text = document.createElement("span");
+    text.className = "message-text";
+    text.textContent = message.text;
+    bubble.append(text);
+
+    if (message.time) {
+      const timestamp = document.createElement("time");
+      timestamp.className = "message-time";
+      timestamp.textContent = message.time;
+      bubble.append(timestamp);
+    }
+
     conversation.append(bubble);
   }
 }
