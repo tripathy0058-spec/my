@@ -4,19 +4,17 @@ const storyMessages = [
   { id: "story-4", from: "auro", text: "..." },
   { id: "story-5", from: "you", text: "..." },
   { id: "story-6", from: "auro", text: "..." },
-  { id: "story-7", from: "you", text: "You do not show any effort. How will I know, what is there in my mind?" },
+  { id: "story-7", from: "you", text: "Where is your effort? How will I know, what is there in my mind?" },
   { id: "story-8", from: "auro", text: "I love you ❤️", delay: 3000 },
-  { id: "story-9", from: "you", text: "Thank you." },
-  { id: "story-10", from: "auro", text: "Nowadays do you know why I ask you for a video call?" },
-  { id: "story-11", from: "you", text: "Why?" },
-  { id: "story-12", from: "auro", text: "Becuase..." }
+  { id: "story-9", from: "you", text: "Why do you want me to turn on my camera?" },
+  { id: "story-10", from: "auro", text: "Because ..." }
 ];
 
 const effortCheckpointCount = 6;
 const loveVisibleCount = 7;
-const conversationStartCount = 8;
+const conversationStartCount = 7;
 const messageInterval = 500;
-const storageKey = "our-conversation-progress-v4";
+const storageKey = "our-conversation-progress-v5";
 const conversation = document.querySelector("#conversation");
 const messageList = document.querySelector("#message-list");
 const emptyConversation = document.querySelector("#conversation-empty");
